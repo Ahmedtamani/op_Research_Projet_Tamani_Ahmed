@@ -40,23 +40,6 @@ def parse_graph_from_tokens(tokens: List[str]) -> Tuple[ResidualGraph, int, int]
 
 
 def main() -> None:
-    # Format d'entrée (console) :
-    # n m
-    # u v cap
-    # ... (m lignes)
-    # s t
-    #
-    # Exemple (peut être sauvegardé dans input.txt puis redirigé) :
-    # 4 5
-    # 0 1 3
-    # 0 2 2
-    # 1 2 5
-    # 1 3 2
-    # 2 3 3
-    # 0 3
-    #
-    # Utilisation avec fichier :
-    # python -m src.demo_ford_fulkerson < input.txt
     raw = sys.stdin.read().strip()
     if raw:
         tokens = raw.split()
@@ -69,12 +52,13 @@ def main() -> None:
 
     max_flow, flow_per_edge, (cut_s, cut_t) = ford_fulkerson(graph, s, t)
 
-    print("Source des données:", source_donnees)
-    print("Max flow:", max_flow)
-    print("Flow per edge:")
+    print("Résultat:")
+    print("- Source des données:", source_donnees)
+    print("- Valeur du flot max:", max_flow)
+    print("- Flot par arc:")
     for (u, v), flow in sorted(flow_per_edge.items()):
         print(f"  {u} -> {v}: {flow}")
-    print("Min cut:")
+    print("- Coupe minimale:")
     print("  S:", cut_s)
     print("  T:", cut_t)
 

@@ -28,16 +28,6 @@ def parse_graph_from_tokens(tokens: List[str]) -> Tuple[ResidualGraph, int, int,
 
 
 def main() -> None:
-    # Format d'entrée commun (console ou fichier redirigé) :
-    # methode n m
-    # u v cap cout
-    # ... (m lignes)
-    # s t demande
-    #
-    # methode: "bf" pour Bellman-Ford, "dij" pour Dijkstra + potentiels
-    #
-    # Exemple d'utilisation :
-    # python -m src.min_cost_flow_cli < input_mincost.txt
     raw = sys.stdin.read().strip()
     if not raw:
         print("Aucune entrée fournie.")
